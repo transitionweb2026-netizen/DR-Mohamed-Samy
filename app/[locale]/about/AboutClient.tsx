@@ -10,7 +10,13 @@ type ButtonContent = { label: string; href: string };
 type ImageContent = { url: string; mediaId: string | null; alt: string };
 type VideoContent = { url: string; mediaId: string | null };
 type CareerItem = { id: string; period: string; role: string; place: string };
-type ConferenceItem = { id: string; image: ImageContent; title: string; location: string };
+type ConferenceItem = {
+  id: string;
+  image: ImageContent;
+  title: string;
+  location: string;
+  description: string;
+};
 
 export type AboutContent = {
   hero: {
@@ -296,10 +302,10 @@ export default function AboutClient({
             {conferences.items.map((conf) => (
               <div
                 key={conf.id}
-                className="straight-capsule flex flex-col h-[400px] group"
+                className="straight-capsule flex flex-col min-h-[400px] h-full group cursor-pointer"
                 onClick={() => setActiveConference(conf)}
               >
-                <div className="h-2/3 w-full relative overflow-hidden">
+                <div className="h-[240px] shrink-0 w-full relative overflow-hidden">
                   <img
                     alt={conf.title}
                     className="w-full h-full object-cover relative z-0"
@@ -307,13 +313,19 @@ export default function AboutClient({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
                 </div>
-                <div className="h-1/3 flex flex-col justify-center items-center p-4 text-center relative z-20 bg-white/10 backdrop-blur-sm border-t border-white/30">
-                  <h3 className="font-card-title text-lg text-primary mb-1 group-hover:text-white transition-colors duration-300">
+                <div className="flex-1 flex flex-col items-center p-4 text-center relative z-20 bg-white/10 backdrop-blur-sm border-t border-white/30">
+                  <h3 className="font-card-title text-lg text-primary mb-1 transition-colors duration-300">
                     {conf.title}
                   </h3>
-                  <p className="font-label-sm text-xs group-hover:text-white/80 transition-colors duration-300 text-on-surface-variant">
+                  <p className="font-label-sm text-xs transition-colors duration-300 text-on-surface-variant">
                     {conf.location}
                   </p>
+                  {/* Clamped on the card; the full text is in the popup. */}
+                  {conf.description && (
+                    <p className="font-body-md text-sm leading-relaxed text-on-surface-variant mt-3 line-clamp-4">
+                      {conf.description}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -329,14 +341,14 @@ export default function AboutClient({
             className="absolute inset-0 bg-gradient-to-br from-surface/80 to-surface/90"
             onClick={() => setActiveConference(null)}
           ></div>
-          <div className="popup-content relative w-full max-w-5xl bg-white/40 backdrop-blur-2xl rounded-3xl border border-white/60 shadow-[0_30px_60px_rgba(0,107,91,0.15),inset_0_0_40px_rgba(24,213,184,0.2)] overflow-hidden flex flex-col md:flex-row">
+          <div className="popup-content relative w-full max-w-5xl bg-white/40 backdrop-blur-2xl rounded-3xl border border-white/60 shadow-[0_30px_60px_rgba(0,107,91,0.15),inset_0_0_40px_rgba(24,213,184,0.2)] max-h-[90vh] overflow-y-auto [scrollbar-width:thin] md:overflow-hidden flex flex-col md:flex-row">
             <button
               className="absolute top-4 end-4 z-50 w-10 h-10 rounded-full bg-white/50 flex items-center justify-center hover:bg-white/80 text-primary transition-colors border border-white/60 shadow-lg"
               onClick={() => setActiveConference(null)}
             >
               <span className="material-symbols-outlined">close</span>
             </button>
-            <div className="w-full md:w-3/5 h-[40vh] md:h-[70vh] relative">
+            <div className="w-full md:w-3/5 h-[40vh] md:h-[70vh] shrink-0 relative">
               {activeConference && (
                 <img
                   alt={conferences.viewFullGallery.label}
@@ -347,7 +359,9 @@ export default function AboutClient({
               )}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/20 pointer-events-none"></div>
             </div>
-            <div className="w-full md:w-2/5 p-8 md:p-12 flex flex-col justify-center relative">
+            {/* Scrolls on its own (desktop) when a long description doesn't
+                fit beside the image; on mobile the whole card scrolls. */}
+            <div className="w-full md:w-2/5 md:h-[70vh] md:overflow-y-auto [scrollbar-width:thin] p-8 md:p-12 flex flex-col relative">
               <div className="absolute inset-0 bg-gradient-to-br from-white/60 to-white/20 pointer-events-none -z-10"></div>
               {activeConference && (
                 <>
@@ -365,8 +379,10 @@ export default function AboutClient({
                   </h3>
                 </>
               )}
+              {/* Each conference's own description; the shared popupBody is
+                  only a fallback for a conference that has none yet. */}
               <p className="font-body-md text-on-surface-variant opacity-90 leading-relaxed mb-8">
-                {conferences.popupBody}
+                {activeConference?.description || conferences.popupBody}
               </p>
               <div className="flex gap-4 mt-auto">
                 <a

@@ -136,7 +136,10 @@ export const aboutSections: SectionDef[] = [
       title: "text",
       popupBody: "textarea",
       viewFullGallery: "button",
-      items: { type: "array", itemSchema: { image: "image", title: "text", location: "text" } },
+      items: {
+        type: "array",
+        itemSchema: { image: "image", title: "text", location: "text", description: "textarea" },
+      },
     },
     {
       eyebrow: text("about.conferences.eyebrow"),
@@ -153,6 +156,7 @@ export const aboutSections: SectionDef[] = [
         image: image(url, text(`about.conferences.items.${id}.title`)),
         title: text(`about.conferences.items.${id}.title`),
         location: text(`about.conferences.items.${id}.location`),
+        description: { en: "", ar: "", fr: "" },
       })),
     },
   ),
