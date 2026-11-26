@@ -1,5 +1,5 @@
 import { button, image, same, section, text, type SectionDef } from "../seed-helpers";
-import { REAL_EMAIL, REAL_PHONE_DISPLAY, REAL_PHONE_TEL, REAL_WHATSAPP_HREF } from "./global";
+import { REAL_EMAIL, REAL_PHONE_TEL, REAL_WHATSAPP_HREF } from "./global";
 
 const COUNTRY_CODES: { id: string; flag: string; code: string }[] = [
   { id: "eg", flag: "🇪🇬", code: "+20" },
@@ -41,6 +41,36 @@ const heroBgAlt = {
   fr: "Une salle de consultation médicale moderne et high-tech avec un éclairage clinique lumineux et de douces touches turquoise lumineuses.",
 };
 
+// The doctor's two clinics, one Contact-page card each (name, address,
+// that clinic's phone). Also used by scripts/migrate-add-clinic-locations.ts
+// to apply the same cards to an already-seeded database.
+export const CLINIC_GIZA_CARD = {
+  id: "clinicGiza",
+  icon: "location_on",
+  label: { en: "Giza Clinic", ar: "عيادة الجيزة", fr: "Clinique de Gizeh" },
+  value: {
+    en: "30 Mourad St. (Al Ahly Medical Tower), Clinic 410, Giza",
+    ar: "30 ش مراد (برج الأهلي الطبي) - عيادة 410",
+    fr: "30, rue Mourad (Tour médicale Al Ahly), cabinet 410, Gizeh",
+  },
+  value2: { en: "Phone: +20 121 210 7851", ar: "هاتف: 01212107851", fr: "Tél. : +20 121 210 7851" },
+};
+export const CLINIC_NEW_CAIRO_CARD = {
+  id: "clinicNewCairo",
+  icon: "location_on",
+  label: {
+    en: "Fifth Settlement Clinic (New Cairo)",
+    ar: "عيادة التجمع الخامس",
+    fr: "Clinique du Cinquième District (Nouveau Caire)",
+  },
+  value: {
+    en: "Gastro Hub Center for Gastroenterology & Hepatology, Kernel Business Mall, North 90th St., behind the Air Force Specialized Hospital, Clinic 324",
+    ar: "مركز Gastro Hub للجهاز الهضمي والكبد - كيرنيل بيزنس مول على التسعين الشمالي خلف المستشفى الجوي التخصصي - عيادة 324",
+    fr: "Centre Gastro Hub de gastro-entérologie et d'hépatologie, Kernel Business Mall, rue du 90 Nord, derrière l'hôpital spécialisé de l'armée de l'air, cabinet 324",
+  },
+  value2: { en: "Phone: +20 111 911 7122", ar: "هاتف: 01119117122", fr: "Tél. : +20 111 911 7122" },
+};
+
 export const contactSections: SectionDef[] = [
   section(
     "hero",
@@ -80,9 +110,9 @@ export const contactSections: SectionDef[] = [
       ),
       viewLocation: button(text("contact.connect.viewLocation"), "#"),
       cards: [
-        { id: "address", icon: "location_on", label: text("contact.connect.address.label"), value: text("contact.connect.address.value"), value2: { en: "", ar: "", fr: "" } },
+        CLINIC_GIZA_CARD,
+        CLINIC_NEW_CAIRO_CARD,
         { id: "workingHours", icon: "schedule", label: text("contact.connect.workingHours.label"), value: text("contact.connect.workingHours.value"), value2: text("contact.connect.workingHours.value2") },
-        { id: "phone", icon: "call", label: text("contact.connect.phone.label"), value: same(REAL_PHONE_DISPLAY), value2: { en: "", ar: "", fr: "" } },
         { id: "email", icon: "mail", label: text("contact.connect.email.label"), value: same(REAL_EMAIL), value2: { en: "", ar: "", fr: "" } },
       ],
       internationalNoteTitle: text("contact.connect.internationalNote.title"),
