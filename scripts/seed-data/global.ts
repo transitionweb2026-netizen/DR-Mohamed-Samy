@@ -3,9 +3,10 @@ import { same, section, text, type SectionDef } from "../seed-helpers";
 // Real clinic contact details, used everywhere a phone/WhatsApp/social
 // link appears sitewide (HeroContactBar, FloatingContactButtons, every
 // page's Final CTA, and the Contact page itself).
-export const REAL_PHONE_DISPLAY = "+20 111 911 7122";
-export const REAL_PHONE_TEL = "tel:+201119117122";
-// WhatsApp goes to the main (Giza) clinic's number, not the one above.
+// All three use the main (Giza) clinic's number. The New Cairo clinic's
+// own number appears only on its card on the Contact page.
+export const REAL_PHONE_DISPLAY = "+20 121 210 7851";
+export const REAL_PHONE_TEL = "tel:+201212107851";
 export const REAL_WHATSAPP_HREF = "https://wa.me/201212107851";
 export const REAL_FACEBOOK_HREF = "https://www.facebook.com/profile.php?id=61553751736892&sk=reels_tab";
 export const REAL_INSTAGRAM_HREF = "https://www.instagram.com/drmohamedsamiabdelwahed?stkn=OXVsd3dtODI1YXZi";

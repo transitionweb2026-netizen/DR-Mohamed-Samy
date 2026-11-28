@@ -58,7 +58,7 @@ export default function ArticlesClient({
           </div>
           <div className="max-w-[1450px] mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 lg:col-start-3 text-center space-y-6">
-              <h1 className="font-hero-headline-mobile md:font-hero-headline text-primary text-glow uppercase leading-tight">
+              <h1 className="font-hero-headline-mobile md:font-hero-headline text-hero-headline-mobile md:text-hero-headline text-primary text-glow uppercase leading-tight">
                 {hero.title}
               </h1>
               <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto">

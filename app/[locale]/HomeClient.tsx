@@ -123,13 +123,16 @@ export default function HomeClient({
                 className="w-full h-full object-cover object-left md:object-center mix-blend-overlay"
                 src={hero.backgroundImage.url}
               />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/80 via-transparent md:via-background/40 to-transparent"></div>
+              {/* The light fade sits behind the text column: from the left in
+                  LTR, from the right in RTL (where the text sits over the
+                  dark liver side of the photo instead). */}
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r md:rtl:bg-gradient-to-l from-background/80 via-transparent md:via-background/40 md:rtl:via-background/60 to-transparent"></div>
             </div>
             <div className="relative z-10 w-full md:w-3/5 p-6 pb-24 md:p-16 flex flex-col justify-center items-start gap-stack-md">
               <h1 className="font-hero-headline-mobile md:font-hero-headline text-primary text-[32px] sm:text-hero-headline-mobile md:text-[80px] leading-tight tracking-wider">
                 {hero.title}
               </h1>
-              <p className="font-body-lg max-w-lg text-xl md:text-2xl leading-relaxed opacity-90 text-on-surface-variant md:text-white">
+              <p className="font-body-lg max-w-lg text-xl md:text-2xl leading-relaxed opacity-90 text-on-surface-variant md:text-white md:rtl:text-on-surface-variant">
                 {hero.subtitle}
               </p>
               <div className="flex flex-wrap gap-4 mt-4 items-center">
