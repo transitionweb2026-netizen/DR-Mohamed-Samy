@@ -5,7 +5,8 @@ import { same, section, text, type SectionDef } from "../seed-helpers";
 // page's Final CTA, and the Contact page itself).
 export const REAL_PHONE_DISPLAY = "+20 111 911 7122";
 export const REAL_PHONE_TEL = "tel:+201119117122";
-export const REAL_WHATSAPP_HREF = "https://wa.me/201119117122";
+// WhatsApp goes to the main (Giza) clinic's number, not the one above.
+export const REAL_WHATSAPP_HREF = "https://wa.me/201212107851";
 export const REAL_FACEBOOK_HREF = "https://www.facebook.com/profile.php?id=61553751736892&sk=reels_tab";
 export const REAL_INSTAGRAM_HREF = "https://www.instagram.com/drmohamedsamiabdelwahed?stkn=OXVsd3dtODI1YXZi";
 export const REAL_EMAIL = "Donsamicci@gmail.com";

@@ -117,7 +117,9 @@ export default async function ContactPage({
     >
       <main className="flex-grow pt-[100px]">
         {/* 1. Contact Hero */}
-        <section className="relative w-full max-w-container-max mx-auto px-4 md:px-8 py-section-gap min-h-[60vh] flex items-center justify-center mt-8">
+        {/* Extra bottom padding on a phone keeps the contact bar (pinned to
+            the bottom corner) from covering the WhatsApp button. */}
+        <section className="relative w-full max-w-container-max mx-auto px-4 md:px-8 pt-section-gap pb-28 md:pb-section-gap min-h-[60vh] flex items-center justify-center mt-8">
           <div className="absolute inset-0 z-0 rounded-3xl overflow-hidden glass-panel mx-4 md:mx-8">
             <img
               alt={hero.backgroundImage.alt}
@@ -127,7 +129,7 @@ export default async function ContactPage({
             <div className="absolute inset-0 bg-gradient-to-t from-surface-dim/80 to-transparent"></div>
           </div>
           <div className="relative z-10 text-center max-w-3xl px-6">
-            <span className="inline-block font-label-sm text-label-sm text-primary-container bg-inverse-surface/10 px-3 py-1 rounded-full mb-4 border border-primary-container/30 backdrop-blur-md uppercase tracking-widest">
+            <span className="inline-block font-label-sm text-label-sm text-primary bg-white/60 px-3 py-1 rounded-full mb-4 border border-primary-container/30 backdrop-blur-md uppercase tracking-widest">
               {hero.badge}
             </span>
             <h1 className="font-hero-headline text-hero-headline-mobile md:text-hero-headline text-on-surface mb-6 uppercase">

@@ -98,8 +98,11 @@ export default function AboutClient({
   return (
     <div className="route-about bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen">
       {/* 1. About Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-32 pb-section-gap overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* On a phone the photo is pinned to the first screen (so the doctor's
+          face sits at the same place however long the text is) and the text
+          starts below his face, clear of the contact bar at the bottom. */}
+      <section className="relative min-h-screen flex items-end md:items-center pt-[40svh] md:pt-32 pb-28 md:pb-section-gap overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[100svh] md:inset-0 md:h-auto z-0">
           <div
             className="bg-cover bg-center w-full h-full mix-blend-overlay opacity-80"
             style={{ backgroundImage: `url("${hero.backgroundImage.url}")` }}

@@ -38,8 +38,11 @@ export default function VideosClient({
   return (
     <div className="route-videos font-body-md text-on-surface antialiased flex flex-col min-h-screen">
       {/* Videos Hero */}
-      <header className="relative min-h-screen flex items-center pt-32 pb-section-gap px-4 md:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* On a phone the photo is pinned to the first screen (so the doctor's
+          face sits at the same place however long the text is) and the text
+          starts below his face, clear of the contact bar at the bottom. */}
+      <header className="relative min-h-screen flex items-end md:items-center pt-[40svh] md:pt-32 pb-28 md:pb-section-gap px-4 md:px-8 overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[100svh] md:inset-0 md:h-auto z-0">
           {hero.image.url ? (
             <img
               alt={hero.image.alt}

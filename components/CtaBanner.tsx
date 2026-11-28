@@ -36,7 +36,7 @@ export default function CtaBanner({
   primaryLabel,
   primaryHref = "/contact",
   whatsappLabel,
-  whatsappHref = "https://wa.me/201119117122",
+  whatsappHref = "https://wa.me/201212107851",
   showPhone = true,
   phone,
   children,

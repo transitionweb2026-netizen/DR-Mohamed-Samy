@@ -111,20 +111,25 @@ export default function HomeClient({
       <main className="relative z-10 pt-32 pb-0">
         {/* 1. Hero Section */}
         <section className="max-w-container-max mx-auto px-4 md:px-8 relative mb-section-gap">
-          <div className="relative rounded-3xl overflow-hidden glass-panel min-h-[819px] flex flex-col md:flex-row items-center">
-            <div className="absolute inset-0 z-0">
+          <div className="relative rounded-3xl overflow-hidden glass-panel md:min-h-[819px] flex flex-col md:flex-row items-center">
+            {/* From md up the photo is the full-card background. On a phone
+                the card is too narrow for that - a centered crop of this wide
+                photo shows only the liver and cuts the doctor (who stands in
+                its left part) out - so there it's its own block at the top of
+                the card, framed on him, with the text below it. */}
+            <div className="relative md:absolute md:inset-0 z-0 w-full h-[380px] sm:h-[460px] md:h-auto">
               <img
                 alt={hero.backgroundImage.alt}
-                className="w-full h-full object-cover mix-blend-overlay"
+                className="w-full h-full object-cover object-left md:object-center mix-blend-overlay"
                 src={hero.backgroundImage.url}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-background/80 via-transparent md:via-background/40 to-transparent"></div>
             </div>
-            <div className="relative z-10 w-full md:w-3/5 p-8 md:p-16 flex flex-col justify-center items-start gap-stack-md">
-              <h1 className="font-hero-headline-mobile md:font-hero-headline text-primary md:text-[80px] leading-tight tracking-wider">
+            <div className="relative z-10 w-full md:w-3/5 p-6 pb-24 md:p-16 flex flex-col justify-center items-start gap-stack-md">
+              <h1 className="font-hero-headline-mobile md:font-hero-headline text-primary text-[32px] sm:text-hero-headline-mobile md:text-[80px] leading-tight tracking-wider">
                 {hero.title}
               </h1>
-              <p className="font-body-lg max-w-lg text-xl md:text-2xl leading-relaxed opacity-90 text-white">
+              <p className="font-body-lg max-w-lg text-xl md:text-2xl leading-relaxed opacity-90 text-on-surface-variant md:text-white">
                 {hero.subtitle}
               </p>
               <div className="flex flex-wrap gap-4 mt-4 items-center">
@@ -156,13 +161,13 @@ export default function HomeClient({
                 </div>
               </div>
             </div>
-            <div className="relative z-10 w-full md:w-2/5 h-full flex justify-center items-center p-8"></div>
+            <div className="relative z-10 w-full md:w-2/5 h-full hidden md:flex justify-center items-center p-8"></div>
             <HeroContactBar content={heroContactBarContent} />
           </div>
         </section>
 
         {/* 2. Statistics */}
-        <section className="max-w-container-max mx-auto px-4 md:px-8 mb-section-gap -mt-32 relative z-20 perspective-container min-h-[400px] py-8 lg:py-0">
+        <section className="max-w-container-max mx-auto px-4 md:px-8 mb-section-gap -mt-16 md:-mt-32 relative z-20 perspective-container min-h-[400px] py-8 lg:py-0">
           <div className="absolute top-1/2 left-0 w-full h-full -translate-y-1/2 pointer-events-none z-0 overflow-hidden">
             <svg
               className="w-full h-full drop-shadow-[0_0_10px_rgba(24,213,184,0.5)]"

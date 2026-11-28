@@ -143,7 +143,7 @@ export default function ServicesClient({
             <span className="inline-block px-4 py-1 rounded-full border border-primary-container text-primary-container font-label-sm text-label-sm uppercase tracking-[0.2em] mb-6 backdrop-blur-md bg-white/10">
               {hero.badge}
             </span>
-            <h1 className="font-hero-headline text-hero-headline text-primary mb-8 text-glow leading-tight">
+            <h1 className="font-hero-headline text-hero-headline-mobile md:text-hero-headline text-primary mb-8 text-glow leading-tight [overflow-wrap:anywhere]">
               {hero.titleLine1}
               <br />
               {hero.titleLine2}
